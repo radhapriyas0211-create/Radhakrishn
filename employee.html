@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Pay Calculation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        label {
+            display: inline-block;
+            width: 150px;
+            margin-bottom: 5px;
+        }
+        input {
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+        .result {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Employee Information Form</h2>
+<form id="empForm">
+    <label>Employee Name:</label>
+    <input type="text" id="empName" required><br>
+
+    <label>Employee ID:</label>
+    <input type="text" id="empId" required><br>
+
+    <label>Basic Pay:</label>
+    <input type="number" id="basicPay" required><br>
+
+    <button type="button" onclick="calculatePay()">Calculate Pay</button>
+</form>
+
+<div class="result" id="result"></div>
+
+<script>
+function calculatePay() {
+    let basic = parseFloat(document.getElementById('basicPay').value);
+
+    if (isNaN(basic) || basic <= 0) {
+        alert("Please enter a valid Basic Pay");
+        return;
+    }
+
+    // Calculations (example percentages)
+    let da = basic * 0.20;   // 20%
+    let hra = basic * 0.15;  // 15%
+    let pf = basic * 0.12;   // 12%
+    let tax = basic * 0.10;  // 10%
+
+    let grossPay = basic + da + hra;
+    let deduction = pf + tax;
+    let netPay = grossPay - deduction;
+
+    // Display results
+    document.getElementById('result').innerHTML = `
+        <p>DA: ₹${da.toFixed(2)}</p>
+        <p>HRA: ₹${hra.toFixed(2)}</p>
+        <p>PF: ₹${pf.toFixed(2)}</p>
+        <p>TAX: ₹${tax.toFixed(2)}</p>
+        <p>Gross Pay: ₹${grossPay.toFixed(2)}</p>
+        <p>Total Deduction: ₹${deduction.toFixed(2)}</p>
+        <p>Net Pay: ₹${netPay.toFixed(2)}</p>
+    `;
+}
+</script>
+
+</body>
+</html>
